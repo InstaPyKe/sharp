@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="sbcSupportBg" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#263B69"/>
+      <stop offset="55%" stop-color="#1E555C"/>
+      <stop offset="100%" stop-color="#1D6B4A"/>
+    </linearGradient>
+    <linearGradient id="sbcHeadsetAccent" x1="16" y1="14" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FFF4E8"/>
+    </linearGradient>
+  </defs>
+  <!-- Circular badge -->
+  <circle cx="32" cy="32" r="29" fill="url(#sbcSupportBg)"/>
+  <circle cx="32" cy="32" r="27.5" stroke="#F4A6C1" stroke-opacity="0.45" stroke-width="1.5"/>
+  <!-- Headset band -->
+  <path d="M18 33V30C18 22.268 24.268 16 32 16C39.732 16 46 22.268 46 30V33" stroke="url(#sbcHeadsetAccent)" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- Left & right earcups -->
+  <rect x="14.5" y="29" width="6.5" height="12" rx="3.25" fill="#F4A6C1"/>
+  <rect x="43" y="29" width="6.5" height="12" rx="3.25" fill="#829FD8"/>
+  <!-- Mic boom -->
+  <path d="M46 40C45.5 44.5 41.5 47 36 47H33.5" stroke="#FFF4E8" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="32" cy="47" r="2.4" fill="#65B88A"/>
+  <!-- Inner chat bubble smile -->
+  <rect x="24" y="27" width="16" height="11.5" rx="5.5" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="1.8"/>
+  <circle cx="29" cy="32.8" r="1.4" fill="#FFF4E8"/>
+  <circle cx="32" cy="32.8" r="1.4" fill="#F4A6C1"/>
+  <circle cx="35" cy="32.8" r="1.4" fill="#9DF0BE"/>
+  <!-- Online status indicator -->
+  <circle cx="51" cy="14" r="6" fill="#65B88A" stroke="#FFF4E8" stroke-width="2"/>
+</svg>

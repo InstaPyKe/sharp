@@ -1115,6 +1115,159 @@
     }
 
     /* =====================================================================
+       DESKTOP APP SECTION (WINDOWS / MACOS / LINUX WEB WORKSPACE)
+       ===================================================================== */
+    .desktop-section {
+      background: linear-gradient(135deg, rgba(38, 59, 105, 0.06), rgba(101, 184, 138, 0.08));
+    }
+
+    html[data-theme="dark"] .desktop-section {
+      background: linear-gradient(135deg, rgba(22, 36, 65, 0.55), rgba(19, 44, 42, 0.55));
+    }
+
+    .desktop-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .desktop-showcase-card {
+      padding: 28px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(155deg, #17284B 0%, #263B69 52%, #185B40 100%);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      gap: 18px;
+    }
+
+    .desktop-window-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .desktop-dots {
+      display: inline-flex;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .desktop-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .desktop-os-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .desktop-os-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.14);
+      color: #F3F8FF;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .desktop-mini-panels {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .desktop-mini-panel {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.11);
+      display: grid;
+      gap: 5px;
+    }
+
+    .desktop-mini-panel strong {
+      font-size: 0.90rem;
+      color: #FFFFFF;
+      font-weight: 800;
+    }
+
+    .desktop-mini-panel span {
+      font-size: 0.79rem;
+      color: #D7E5FF;
+      line-height: 1.4;
+    }
+
+    .desktop-info-card {
+      padding: 30px;
+      border-radius: var(--radius-xl);
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-card);
+      display: grid;
+      gap: 18px;
+    }
+
+    .desktop-info-card h3 {
+      font-size: 1.42rem;
+      font-weight: 900;
+      color: var(--text-heading);
+      line-height: 1.25;
+    }
+
+    .desktop-info-card > p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .desktop-feature-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .desktop-feature-list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 0.90rem;
+      color: var(--text-body);
+    }
+
+    .desktop-feature-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(130, 159, 216, 0.22), rgba(101, 184, 138, 0.22));
+      color: var(--text-heading);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .desktop-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .desktop-action-row a,
+    .desktop-action-row button {
+      flex: 1 1 200px;
+    }
+
+    /* =====================================================================
        APP INSTALLATION SECTION WITH SIMPLE DIRECT DETAILS
        ===================================================================== */
     .install-grid {
@@ -1484,6 +1637,7 @@
     @media (max-width: 1020px) {
       .hero-container,
       .about-grid,
+      .desktop-grid,
       .footer-top-grid {
         grid-template-columns: 1fr;
       }
@@ -1518,7 +1672,8 @@
         display: inline-flex;
       }
       .about-stats-row,
-      .tracks-grid {
+      .tracks-grid,
+      .desktop-mini-panels {
         grid-template-columns: 1fr;
       }
       .sponsors-grid {
@@ -1594,6 +1749,8 @@
       }
       .about-story-card,
       .track-card,
+      .desktop-showcase-card,
+      .desktop-info-card,
       .install-card,
       .contact-form-card {
         padding: 20px 16px;
@@ -1653,6 +1810,7 @@
         <a href="#welcome">Welcome</a>
         <a href="#about">About Us</a>
         <a href="#tasks">Remote Tasks</a>
+        <a href="#desktop-app">Desktop App</a>
         <a href="#install">Get the App</a>
         <a href="#sponsors">Sponsors</a>
         <a href="#contact">Contact Us</a>
@@ -1698,6 +1856,7 @@
       <a href="#welcome">Welcome</a>
       <a href="#about">About Us</a>
       <a href="#tasks">Remote &amp; Video Tasks</a>
+      <a href="#desktop-app">Desktop App</a>
       <a href="#install">Get the App</a>
       <a href="#sponsors">Sponsors</a>
       <a href="#contact">Contact Us</a>
@@ -1781,8 +1940,11 @@
               <line x1="12" y1="15" x2="12" y2="3"/>
             </svg>
           </a>
+          <a href="./app/" class="btn-soft-secondary">
+            <span>Open Desktop App</span>
+          </a>
           <a href="#install" class="btn-soft-secondary">
-            <span>Install Steps</span>
+            <span>Install Guide</span>
           </a>
         </div>
       </div>
@@ -1851,7 +2013,7 @@
             <article class="spotlight-card" data-slide="1">
               <div class="spotlight-card-header">
                 <span class="spotlight-badge" style="background: linear-gradient(135deg, #9F2A59, #C93B72);">
-                  Community Network
+                  AI &amp; Human Support
                 </span>
                 <div class="spotlight-icon-box" aria-hidden="true">
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1862,18 +2024,18 @@
                   </svg>
                 </div>
               </div>
-              <h2>Connect with learners and skilled contributors</h2>
+              <h2>Instant Support AI with live human agent handoff</h2>
               <p>
-                Collaborate in curated community groups, receive timely Support Team updates, and
-                message Support Team Jackline directly whenever you need help.
+                Get welcomed and answered immediately by Remote Connect AI, and transfer smoothly
+                to available human Support Agents like Jackline anytime — distraction-free.
               </p>
               <div class="track-chip-preview">
-                <span>JavaScript Guild</span>
-                <span>Video Contributors</span>
+                <span>User AI 24/7</span>
+                <span>Human Transfer</span>
                 <span>Direct Support Chat</span>
               </div>
               <div class="spotlight-footer-row">
-                <span>Support Team Moderated</span>
+                <span>Zero Peer Clutter</span>
                 <span>2 of 3</span>
               </div>
             </article>
@@ -1943,9 +2105,10 @@
               on shipping clean code and interfaces.
             </p>
             <p style="margin-top: 12px;">
-              Every active member gets transparent task breakdowns, timely Support Team alerts straight
-              to Android, direct help from Support Team Jackline, and a clean <strong>Earnings &amp;
-              Transactions</strong> screen to monitor reviewed work.
+              Every active member gets transparent task breakdowns, Connects &amp; weekly task capacity,
+              <strong>Basic ($0/mo)</strong> and <strong>Plus ($3.90/mo)</strong> USD plans with
+              checkout currency options, direct help from Support AI &amp; Human Agent Jackline,
+              and a clean <strong>Earnings &amp; Transactions</strong> view (no interviews needed).
             </p>
           </div>
 
@@ -1984,8 +2147,8 @@
               </svg>
             </div>
             <div>
-              <h4>Community &amp; Support Team Care</h4>
-              <p>Collaborate in developer channels and reach Support Team Jackline directly whenever questions come up.</p>
+              <h4>Connects, USD Plans &amp; AI Support</h4>
+              <p>Earn or add Connects for higher weekly task capacity, select checkout currency (USD, KES, GBP, EUR), and get 24/7 Support AI or Human Agent help.</p>
             </div>
           </div>
           <div class="pillar-card green">
@@ -2229,13 +2392,140 @@
   </section>
 
   <!-- =======================================================================
+       DESKTOP APP SECTION (INTERACTIVE DESKTOP WORKSPACE & PWA)
+       ======================================================================= -->
+  <section class="section desktop-section" id="desktop-app">
+    <div class="section-inner">
+      <div class="section-head">
+        <span class="section-pill">Desktop App Experience</span>
+        <h2 class="section-title">Run Remote Connect on Desktop — Windows, macOS &amp; Linux</h2>
+        <p class="section-desc">
+          Launch the full wide-screen workspace right in your desktop browser or pin it as a standalone app for side-by-side task reviews, Connects tracking, and Support AI chat.
+        </p>
+      </div>
+
+      <div class="desktop-grid">
+        <!-- Left: Desktop Workspace Showcase Frame -->
+        <div class="desktop-showcase-card">
+          <div class="desktop-window-bar">
+            <div class="desktop-dots" aria-hidden="true">
+              <span style="background: #F4A6C1;"></span>
+              <span style="background: #FFF4E8;"></span>
+              <span style="background: #65B88A;"></span>
+            </div>
+            <span style="font-size: 0.80rem; font-weight: 700; color: #CFE0FF;">Remote Connect • Desktop Workspace v1.0.2</span>
+          </div>
+
+          <div class="desktop-os-pills">
+            <span class="desktop-os-pill">
+              <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                <line x1="8" y1="21" x2="16" y2="21"/>
+                <line x1="12" y1="17" x2="12" y2="21"/>
+              </svg>
+              <span>Windows 10 / 11</span>
+            </span>
+            <span class="desktop-os-pill">
+              <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="13" rx="2"/>
+                <path d="M2 19h20"/>
+              </svg>
+              <span>macOS</span>
+            </span>
+            <span class="desktop-os-pill">
+              <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="4 17 10 11 4 5"/>
+                <line x1="12" y1="19" x2="20" y2="19"/>
+              </svg>
+              <span>Linux Desktop</span>
+            </span>
+          </div>
+
+          <div class="desktop-mini-panels">
+            <div class="desktop-mini-panel">
+              <strong>Live Task Queue</strong>
+              <span>Interactive desktop queue with flat USD/hr rates, Connects cost, and real-time assignment status.</span>
+            </div>
+            <div class="desktop-mini-panel">
+              <strong>Basic &amp; Plus Plans</strong>
+              <span>Basic ($0/mo • 1 Connect) &amp; Plus ($3.90/mo • 32 Connects • 0% Direct Contract fee • Uma).</span>
+            </div>
+            <div class="desktop-mini-panel">
+              <strong>Support AI + Human Agent</strong>
+              <span>Wide two-pane support console with instant AI answers and one-tap handoff to Jackline.</span>
+            </div>
+            <div class="desktop-mini-panel">
+              <strong>Direct Evaluation</strong>
+              <span>Zero interviews — review decisions and clear decline notes track right in your desktop view.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Launch & Install Desktop App Details -->
+        <div class="desktop-info-card">
+          <div>
+            <span class="install-badge" style="margin-bottom: 10px;">Web Desktop • v1.0.2 • Zero Extra Setup</span>
+            <h3>Built for comfortable wide-screen task workflows</h3>
+          </div>
+          <p>
+            Work on React.js, JavaScript, PHP, CSS, and AI evaluation assignments from your laptop or desktop monitor with persistent sidebar navigation and automatic theme sync.
+          </p>
+          <ul class="desktop-feature-list">
+            <li>
+              <span class="desktop-feature-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2"/>
+                  <line x1="9" y1="3" x2="9" y2="21"/>
+                </svg>
+              </span>
+              <span><strong>Persistent Desktop Sidebar:</strong> Switch seamlessly across Tasks, Support AI Chat, Saved, Earnings, and Profile.</span>
+            </li>
+            <li>
+              <span class="desktop-feature-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/>
+                  <path d="M12 18V6"/>
+                </svg>
+              </span>
+              <span><strong>USD Clarity + Checkout Choice:</strong> All task rates and plans read in USD ($), with USD, KES, GBP, or EUR at checkout.</span>
+            </li>
+            <li>
+              <span class="desktop-feature-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+              </span>
+              <span><strong>Pin as Desktop App:</strong> Open in Chrome or Edge and select <em>Install Remote Connect</em> from the address bar to launch from your desktop dock.</span>
+            </li>
+          </ul>
+          <div class="desktop-action-row">
+            <a href="./app/" class="install-btn green-cta">
+              <span>Launch Desktop App</span>
+              <svg class="svg-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"/>
+                <polyline points="7 7 17 7 17 17"/>
+              </svg>
+            </a>
+            <button type="button" class="install-btn navy-cta" data-install-platform="desktop">
+              <span>Desktop Install Guide</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
        APP INSTALLATION SECTION WITH SIMPLE DIRECT DETAILS
        ======================================================================= -->
   <section class="section" id="install">
     <div class="section-inner">
       <div class="section-head">
-        <span class="section-pill">Mobile &amp; Web Access</span>
-        <h2 class="section-title">Start in minutes on Android, Tablet, or Browser</h2>
+        <span class="section-pill">Mobile &amp; Desktop Access</span>
+        <h2 class="section-title">Start in minutes on Android, Desktop, or Tablet</h2>
         <p class="section-desc">
           Pick the installation method that fits your device. Direct steps with zero confusion.
         </p>
@@ -2245,13 +2535,13 @@
         <!-- Card 1: Android Direct App -->
         <div class="install-card featured">
           <div>
-            <span class="install-badge">Android APK • v1.0.1 • 20.1 MB</span>
+            <span class="install-badge">Android APK • v1.0.2 • 20.1 MB</span>
             <h3>Remote Connect for Android</h3>
-            <p>Full mobile experience with light/dark theme, PDF CV upload, interactive quick dock, and Support Team real-time task alerts.</p>
+            <p>Full mobile experience with Desktop-style AI Task Queue, Connects, Support AI + Human Agent handoff, PDF CV upload, and Light/Dark themes.</p>
             <ul class="install-steps">
               <li><span class="step-num">1</span><span>Tap <strong>Download Android APK</strong> below to save <strong>remote-connect-arm64.apk</strong> (20.1 MB, Android 8.0+).</span></li>
               <li><span class="step-num">2</span><span>Open the downloaded APK file and confirm installation if prompted by Android.</span></li>
-              <li><span class="step-num">3</span><span>Sign up, upload your LinkedIn + PDF CV, and allow real-time notifications.</span></li>
+              <li><span class="step-num">3</span><span>Sign up, upload your LinkedIn + PDF CV, and start claiming USD tasks.</span></li>
             </ul>
           </div>
           <div style="display: grid; gap: 10px;">
@@ -2279,29 +2569,37 @@
           </div>
         </div>
 
-        <!-- Card 2: Web Browser Shortcut -->
+        <!-- Card 2: Desktop Web App & Shortcut -->
         <div class="install-card">
           <div>
-            <span class="install-badge">Desktop &amp; iOS Browser</span>
-            <h3>Web Workspace &amp; App Shortcut</h3>
-            <p>Use Remote Connect straight inside Chrome, Edge, or Safari with instant responsive sidebar and dark mode.</p>
+            <span class="install-badge">Desktop &amp; Browser App • v1.0.2</span>
+            <h3>Desktop Workspace &amp; App Shortcut</h3>
+            <p>Launch Remote Connect on Windows, macOS, Linux, or iOS Safari with persistent sidebar navigation, Connects, and Support AI chat.</p>
             <ul class="install-steps">
-              <li><span class="step-num">1</span><span>Open the Remote Connect web link in Chrome, Edge, or Safari.</span></li>
-              <li><span class="step-num">2</span><span>Open your browser menu and choose <strong>Install App</strong> or <strong>Add to Home Screen</strong>.</span></li>
-              <li><span class="step-num">3</span><span>Launch from your desktop dock or phone screen anytime.</span></li>
+              <li><span class="step-num">1</span><span>Tap <strong>Launch Desktop App</strong> below to open the live web workspace.</span></li>
+              <li><span class="step-num">2</span><span>In Chrome or Edge, click the <strong>Install App</strong> icon in the address bar (or Share -&gt; Add to Home Screen on Safari).</span></li>
+              <li><span class="step-num">3</span><span>Open from your Windows Start Menu, macOS Dock, or desktop anytime.</span></li>
             </ul>
           </div>
-          <button
-            type="button"
-            class="install-btn navy-cta"
-            data-install-platform="web"
-          >
-            <span>Web Install Steps</span>
-            <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="7" y1="17" x2="17" y2="7"/>
-              <polyline points="7 7 17 7 17 17"/>
-            </svg>
-          </button>
+          <div style="display: grid; gap: 10px;">
+            <a
+              href="./app/"
+              class="install-btn green-cta"
+            >
+              <span>Launch Desktop App</span>
+              <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"/>
+                <polyline points="7 7 17 7 17 17"/>
+              </svg>
+            </a>
+            <button
+              type="button"
+              class="install-btn navy-cta"
+              data-install-platform="web"
+            >
+              <span>Browser Install Steps</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -2674,13 +2972,16 @@
           notePanel.classList.add('visible');
           if (kind === 'android') {
             noteText.innerHTML =
-              'Downloading <strong>remote-connect-arm64.apk</strong> (v1.0.1 • 20.1 MB • Android 8.0+). Open it from your Downloads bar, allow install if prompted, and turn on real-time notifications. Need help? Contact Support Team at +44 7455 909204.';
+              'Downloading <strong>remote-connect-arm64.apk</strong> (v1.0.2 • 20.1 MB • Android 8.0+). Open it from your Downloads bar, allow install if prompted, and turn on real-time notifications. Need help? Contact Support Team at +44 7455 909204.';
           } else if (kind === 'android-armv7') {
             noteText.innerHTML =
-              'Downloading <strong>remote-connect-armeabi-v7a.apk</strong> (v1.0.1 • 17.8 MB • 32-bit Android 8.0+). Open it from your Downloads folder and allow install if prompted.';
+              'Downloading <strong>remote-connect-armeabi-v7a.apk</strong> (v1.0.2 • 17.8 MB • 32-bit Android 8.0+). Open it from your Downloads folder and allow install if prompted.';
+          } else if (kind === 'desktop') {
+            noteText.innerHTML =
+              'Desktop App (v1.0.2): Click <a href="./app/" style="text-decoration:underline;font-weight:800;">Launch Desktop App</a> in Chrome or Edge on Windows, macOS, or Linux, then click the Install icon in your browser address bar to pin Remote Connect to your desktop.';
           } else {
             noteText.innerHTML =
-              'Browser Shortcut: Open Remote Connect in Chrome, Edge, or Safari, tap the browser menu, and choose <strong>Add to Home Screen</strong> or <strong>Install App</strong>.';
+              'Browser Shortcut: Open <a href="./app/" style="text-decoration:underline;font-weight:800;">Remote Connect Desktop &amp; Web App</a> in Chrome, Edge, or Safari, tap the browser menu, and choose <strong>Install App</strong> or <strong>Add to Home Screen</strong>.';
           }
         });
       });
